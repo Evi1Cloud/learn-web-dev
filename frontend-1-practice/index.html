@@ -3,24 +3,175 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
+    <title>Выбор даты и времени — BARBER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
-
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
-
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
-
     <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
+      <header class="topbar">
+        <a class="brand" href="#">BARBER</a>
+        <nav class="topbar-nav" aria-label="Главное меню">
+          <a class="topbar-link" href="#">Главная</a>
+          <a class="topbar-link" href="#">Услуги</a>
+          <a class="topbar-link" href="#">О нас</a>
+          <a class="topbar-link" href="#">Контакты</a>
+        </nav>
+      </header>
+
+      <div class="steps" aria-label="Шаги записи">
+        <div class="steps-track">
+          <div class="step is-done">
+            <span class="step-dot">1</span>
+            <span class="step-rail"></span>
+          </div>
+          <div class="step is-done">
+            <span class="step-dot">2</span>
+            <span class="step-rail"></span>
+          </div>
+          <div class="step is-current">
+            <span class="step-dot">3</span>
+            <span class="step-rail"></span>
+          </div>
+          <div class="step">
+            <span class="step-dot">4</span>
+            <span class="step-rail"></span>
+          </div>
+          <div class="step">
+            <span class="step-dot">5</span>
+            <span class="step-rail step-rail--last"></span>
+          </div>
+        </div>
+      </div>
+
+      <main class="stage">
+        <div class="stage-inner">
+          <div class="stage-head">
+            <button class="back-btn" type="button">Назад</button>
+            <h1 class="stage-title">Выбор даты и времени</h1>
+          </div>
+
+          <div class="panels">
+            <section class="panel panel--calendar" aria-label="Календарь">
+              <div class="panel-head">
+                <h2 class="panel-title">Календарь</h2>
+                <div class="month-nav">
+                  <button class="month-btn" type="button" aria-label="Предыдущий месяц">
+                    <img src="images/arrow-left.svg" alt="" width="26" height="26" />
+                  </button>
+                  <button class="month-btn" type="button" aria-label="Следующий месяц">
+                    <img src="images/arrow-right.svg" alt="" width="26" height="26" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="weekdays" aria-hidden="true">
+                <span>Пн</span>
+                <span>Вт</span>
+                <span>Ср</span>
+                <span>Чт</span>
+                <span>Пт</span>
+                <span>Сб</span>
+                <span>Вс</span>
+              </div>
+
+              <div class="days" role="list">
+                <button class="day is-muted" type="button" disabled>28</button>
+                <button class="day is-muted" type="button" disabled>29</button>
+                <button class="day is-muted" type="button" disabled>30</button>
+                <button class="day is-muted" type="button" disabled>31</button>
+                <button class="day is-muted" type="button" disabled>1</button>
+                <button class="day is-muted" type="button" disabled>2</button>
+                <button class="day is-muted" type="button" disabled>3</button>
+
+                <button class="day" type="button">4</button>
+                <button class="day" type="button">5</button>
+                <button class="day is-selected" type="button">6</button>
+                <button class="day" type="button">7</button>
+                <button class="day" type="button">8</button>
+                <button class="day is-muted" type="button" disabled>9</button>
+                <button class="day is-muted" type="button" disabled>10</button>
+
+                <button class="day" type="button">11</button>
+                <button class="day" type="button">12</button>
+                <button class="day" type="button">13</button>
+                <button class="day" type="button">14</button>
+                <button class="day" type="button">15</button>
+                <button class="day" type="button">16</button>
+                <button class="day" type="button">17</button>
+
+                <button class="day" type="button">18</button>
+                <button class="day" type="button">19</button>
+                <button class="day" type="button">20</button>
+                <button class="day" type="button">21</button>
+                <button class="day" type="button">22</button>
+                <button class="day" type="button">23</button>
+                <button class="day" type="button">24</button>
+              </div>
+            </section>
+
+            <section class="panel panel--times" aria-label="Свободное время">
+              <h2 class="panel-title">Свободное время</h2>
+              <div class="times">
+                <button class="slot is-selected" type="button">10:00</button>
+                <button class="slot is-busy" type="button" disabled>11:00</button>
+                <button class="slot" type="button">12:00</button>
+                <button class="slot is-busy" type="button" disabled>14:00</button>
+                <button class="slot" type="button">15:00</button>
+                <button class="slot" type="button">16:00</button>
+                <button class="slot" type="button">17:00</button>
+                <button class="slot" type="button">18:00</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="summary">
+            <p class="summary-text">Выбрано: 6 октября, 10:00</p>
+            <button class="continue-btn" type="button">Продолжить</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <a class="footer-brand" href="#">BARBER</a>
+
+          <div class="footer-contacts">
+            <div class="footer-contact">
+              <img
+                class="footer-icon"
+                src="images/icon-location.svg"
+                alt=""
+                width="16"
+                height="16"
+              />
+              <span>ул. Примерная, 15, Москва</span>
+            </div>
+            <div class="footer-contact">
+              <img
+                class="footer-icon"
+                src="images/icon-phone.svg"
+                alt=""
+                width="16"
+                height="16"
+              />
+              <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            </div>
+          </div>
+
+          <div class="footer-meta">
+            <p>© 2026 BARBER. Все права защищены.</p>
+            <p class="footer-legal">
+              Политика конфиденциальности · Публичная оферта
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   </body>
 </html>
